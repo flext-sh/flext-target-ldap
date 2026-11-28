@@ -7,9 +7,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_target_ldap import FlextTargetLdap
 from flext_target_ldap.services import FlextTargetLdapClient, FlextTargetLdapSinks
-from tests import c, m, t, tm, u
+from tests import FlextTargetLdap, c, m, t, tm, u
 
 
 class TestsFlextTargetLdapTarget:
@@ -24,7 +23,7 @@ class TestsFlextTargetLdapTarget:
 
         """
         result = u.Cli.run_raw(
-            [c.TargetLdap.Tests.CONSOLE_SCRIPT],
+            [c.Tests.CONSOLE_SCRIPT],
             options=m.Cli.ProcessOptions(
                 input_data=message_lines,
                 remove_env_keys=("PYTHONPATH",),
@@ -44,7 +43,7 @@ class TestsFlextTargetLdapTarget:
         """Test the declared sink factory builds the Singer drain sink."""
         sink = FlextTargetLdap.sink_factory(
             stream_name="users",
-            schema={},
+            schema={"properties": {"dn": {"type": "string"}}},
             target_config=ldap_settings_payload,
         )
         tm.that(sink, is_=u.TargetLdap.Sink)
