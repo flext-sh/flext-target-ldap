@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Target LDAP protocol facade via MRO composition.
 
 Copyright (c) 2026 Marlon Santa Cruz. All rights reserved.
