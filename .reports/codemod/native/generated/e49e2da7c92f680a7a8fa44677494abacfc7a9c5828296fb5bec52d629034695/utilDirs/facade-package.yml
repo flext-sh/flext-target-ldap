@@ -1,1 +1,0 @@
-{"id":"facade-package","language":"Python","rule":{"regex":"^(?:flext_core|flext_ldap|flext_meltano|flext_target_ldap|flext_tests|tests)(?:[.\\s]|$)"}}
