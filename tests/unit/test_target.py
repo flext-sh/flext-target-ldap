@@ -65,6 +65,7 @@ class TestsFlextTargetLdapTarget:
         tm.that(tm.fail(result), has=f"No {identity_label} found")
 
     @staticmethod
+    @c.Tests.MARK.slow
     def test_record_without_stream_exits_non_zero() -> None:
         """Test a RECORD without ``stream`` fails the run."""
         exit_code = TestsFlextTargetLdapTarget.run_console(
@@ -73,12 +74,14 @@ class TestsFlextTargetLdapTarget:
         tm.that(exit_code, eq=1)
 
     @staticmethod
+    @c.Tests.MARK.slow
     def test_malformed_line_exits_non_zero() -> None:
         """Test a line that is not JSON fails the run."""
         exit_code = TestsFlextTargetLdapTarget.run_console("not a singer message\n")
         tm.that(exit_code, eq=1)
 
     @staticmethod
+    @c.Tests.MARK.slow
     def test_non_mapping_record_exits_non_zero() -> None:
         """Test a RECORD whose ``record`` is not a mapping fails the run."""
         exit_code = TestsFlextTargetLdapTarget.run_console(
