@@ -44,7 +44,7 @@ class TestsFlextTargetLdapTarget:
         """Test the declared sink factory builds the Singer drain sink."""
         sink = FlextTargetLdap.sink_factory(
             stream_name="users",
-            schema={},
+            schema={"properties": {}},
             target_config=ldap_settings_payload,
         )
         tm.that(sink, is_=u.TargetLdap.Sink)
@@ -56,7 +56,7 @@ class TestsFlextTargetLdapTarget:
         """Test a deleted record without identity fails before any write."""
         sink = FlextTargetLdapSinks.runtime_sink(
             stream_name="users",
-            schema={},
+            schema={"properties": {}},
             target_config=ldap_settings_payload,
             directory=FlextTargetLdapClient(settings=ldap_settings_payload),
         )
