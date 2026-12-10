@@ -13,6 +13,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from flext_core import SettingsConfigDict
+
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
@@ -23,7 +25,7 @@ from typing_extensions import TypeForm
 class FlextTargetLdapSettings(FlextMeltanoSettings):
     """LDAP target settings; all project fields under ``settings.TargetLdap.*``."""
 
-    model_config: ClassVar[t.SettingsConfigDict] = m.SettingsConfigDict(
+    model_config: ClassVar[t.SettingsConfigDict] = SettingsConfigDict(
         env_prefix="FLEXT_TARGET_LDAP_",
         env_nested_delimiter="__",
         extra="ignore",
