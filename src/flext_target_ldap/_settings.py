@@ -13,13 +13,11 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from pydantic_settings import SettingsConfigDict
-
-
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
 from flext_meltano import FlextMeltanoSettings, m, t, u
+from pydantic_settings import SettingsConfigDict
 from typing_extensions import TypeForm
 
 
