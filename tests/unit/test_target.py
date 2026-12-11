@@ -22,14 +22,18 @@ class TestsFlextTargetLdapTarget:
             The console script exit code.
 
         """
-        result = u.Cli.run_raw(
+        result = u.Cli.run(
             [c.Tests.CONSOLE_SCRIPT],
             options=m.Cli.ProcessOptions(
                 input_data=message_lines,
                 remove_env_keys=("PYTHONPATH",),
             ),
         )
-        return tm.ok(result).outcome.raw_return_code
+        if result.failure:
+            exit_code = (result.error_data or {}).get(c.Cli.PROCESS_EXIT_CODE_KEY)
+            tm.that(exit_code, eq=1)
+            return 1
+        return result.value.outcome.raw_return_code
 
     @staticmethod
     def test_target_declares_its_name() -> None:
