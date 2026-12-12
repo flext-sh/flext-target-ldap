@@ -24,15 +24,13 @@ class TestsFlextTargetLdapTarget:
         """
         result = u.Cli.run(
             [c.Tests.CONSOLE_SCRIPT],
-            options=m.Cli.ProcessOptions(
+            m.Cli.RunRequest(
                 input_data=message_lines,
                 remove_env_keys=("PYTHONPATH",),
+                check=False,
             ),
         )
-        if result.success:
-            return result.value.outcome.raw_return_code
-        exit_code = (result.error_data or {}).get(c.Cli.PROCESS_EXIT_CODE_KEY)
-        return int(exit_code) if isinstance(exit_code, int) else c.Cli.EXIT_CODE_FAILURE
+        return tm.ok(result).outcome.raw_return_code
 
     @staticmethod
     def test_target_declares_its_name() -> None:
