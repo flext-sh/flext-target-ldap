@@ -34,7 +34,10 @@ class TestsFlextTargetLdapTarget:
                 ),
             ),
         )
-        return tm.ok(result).outcome.raw_return_code
+        if result.success:
+            return result.value.outcome.raw_return_code
+        exit_code = (result.error_data or {}).get(c.Cli.PROCESS_EXIT_CODE_KEY)
+        return int(exit_code) if isinstance(exit_code, int) else c.Cli.EXIT_CODE_FAILURE
 
     @staticmethod
     def test_target_declares_its_name() -> None:
