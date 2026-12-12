@@ -15,12 +15,9 @@ if TYPE_CHECKING:
     from flext_target_ldap._typings.base import FlextTargetLdapTypingsBase
 
 
-__all__: tuple[str, ...] = ("FlextTargetLdapTypingsBase",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetLdapTypingsBase": ".base",
+}
+__all__ = ("FlextTargetLdapTypingsBase",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTargetLdapTypingsBase": ".base"},
-    public_exports=__all__,
-    deferred_members=("FlextTargetLdapTypingsBase",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
