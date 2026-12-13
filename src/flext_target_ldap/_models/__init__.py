@@ -16,21 +16,10 @@ if TYPE_CHECKING:
     from flext_target_ldap._models.entities import FlextTargetLdapModelsEntities
 
 
-__all__: tuple[str, ...] = (
-    "FlextTargetLdapModelsConfig",
-    "FlextTargetLdapModelsEntities",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetLdapModelsConfig": ".config",
+    "FlextTargetLdapModelsEntities": ".entities",
+}
+__all__ = ("FlextTargetLdapModelsConfig", "FlextTargetLdapModelsEntities")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTargetLdapModelsConfig": ".config",
-        "FlextTargetLdapModelsEntities": ".entities",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTargetLdapModelsConfig",
-        "FlextTargetLdapModelsEntities",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
