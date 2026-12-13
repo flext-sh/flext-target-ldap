@@ -27,9 +27,9 @@ This section is generated from public exports and real docstrings.
 
 ## Surface Summary
 
-- Primary facades: `FlextTargetLdap`, `FlextTargetLdapConfig`,
-  `FlextTargetLdapConstants`, `FlextTargetLdapModels`, `FlextTargetLdapProtocols`,
-  `FlextTargetLdapSettings` (+3 more)
+- Primary facades: `FlextTargetLdapVersion`, `FlextTargetLdapConfig`,
+  `FlextTargetLdapSettings`, `FlextTargetLdap`, `FlextTargetLdapConstants`,
+  `FlextTargetLdapModels` (+3 more)
 - Generated module pages: `7`
 
 Back to [project docs](../index.md).

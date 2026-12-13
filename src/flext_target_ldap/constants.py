@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Target LDAP constants facade.
 
 Copyright (c) 2026 Marlon Santa Cruz. All rights reserved.

@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext Target Ldap. Constants package.
 
 Copyright (c) 2026 Marlon Santa Cruz. All rights reserved.
@@ -15,12 +15,9 @@ if TYPE_CHECKING:
     from flext_target_ldap._constants.base import FlextTargetLdapConstantsBase
 
 
-__all__: tuple[str, ...] = ("FlextTargetLdapConstantsBase",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetLdapConstantsBase": ".base",
+}
+__all__ = ("FlextTargetLdapConstantsBase",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTargetLdapConstantsBase": ".base"},
-    public_exports=__all__,
-    deferred_members=("FlextTargetLdapConstantsBase",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

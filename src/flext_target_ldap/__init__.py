@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext Target Ldap package.
 
 Copyright (c) 2026 Marlon Santa Cruz. All rights reserved.
@@ -36,7 +36,40 @@ if TYPE_CHECKING:
     from flext_target_ldap.utilities import FlextTargetLdapUtilities, u
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetLdap": ".api",
+    "FlextTargetLdapConfig": "._config",
+    "FlextTargetLdapConstants": ".constants",
+    "FlextTargetLdapModels": ".models",
+    "FlextTargetLdapProtocols": ".protocols",
+    "FlextTargetLdapSettings": "._settings",
+    "FlextTargetLdapTypes": ".typings",
+    "FlextTargetLdapUtilities": ".utilities",
+    "FlextTargetLdapVersion": ".__version__",
+    "__author__": ".__version__",
+    "__author_email__": ".__version__",
+    "__description__": ".__version__",
+    "__license__": ".__version__",
+    "__title__": ".__version__",
+    "__url__": ".__version__",
+    "__version__": ".__version__",
+    "__version_info__": ".__version__",
+    "c": ".constants",
+    "config": "._config",
+    "d": "flext_meltano",
+    "e": "flext_meltano",
+    "h": "flext_meltano",
+    "m": ".models",
+    "main": ".cli",
+    "p": ".protocols",
+    "r": "flext_meltano",
+    "s": "flext_meltano",
+    "settings": "._settings",
+    "t": ".typings",
+    "u": ".utilities",
+    "x": "flext_meltano",
+}
+__all__ = (
     "FlextTargetLdap",
     "FlextTargetLdapConfig",
     "FlextTargetLdapConstants",
@@ -70,43 +103,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTargetLdap": ".api",
-        "FlextTargetLdapConfig": "._config",
-        "FlextTargetLdapConstants": ".constants",
-        "FlextTargetLdapModels": ".models",
-        "FlextTargetLdapProtocols": ".protocols",
-        "FlextTargetLdapSettings": "._settings",
-        "FlextTargetLdapTypes": ".typings",
-        "FlextTargetLdapUtilities": ".utilities",
-        "FlextTargetLdapVersion": ".__version__",
-        "__author__": ".__version__",
-        "__author_email__": ".__version__",
-        "__description__": ".__version__",
-        "__license__": ".__version__",
-        "__title__": ".__version__",
-        "__url__": ".__version__",
-        "__version_info__": ".__version__",
-        "c": ".constants",
-        "config": "._config",
-        "d": "flext_meltano",
-        "e": "flext_meltano",
-        "h": "flext_meltano",
-        "m": ".models",
-        "main": ".cli",
-        "p": ".protocols",
-        "r": "flext_meltano",
-        "s": "flext_meltano",
-        "settings": "._settings",
-        "t": ".typings",
-        "u": ".utilities",
-        "x": "flext_meltano",
-    },
-    public_exports=__all__,
-)
-
-if not TYPE_CHECKING:
-    from flext_target_ldap.__version__ import __version__
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

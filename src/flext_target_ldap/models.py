@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT Target LDAP Models - Consolidated domain models following Models patterns.
 
 This module implements the FlextTargetLdapModels class that extends FlextModels,

@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext Target Ldap. Utilities package.
 
 Copyright (c) 2026 Marlon Santa Cruz. All rights reserved.
@@ -19,24 +19,15 @@ if TYPE_CHECKING:
     from flext_target_ldap._utilities.settings import FlextTargetLdapUtilitiesSettings
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetLdapServiceRuntime": ".service_runtime",
+    "FlextTargetLdapUtilitiesEntries": ".entries",
+    "FlextTargetLdapUtilitiesSettings": ".settings",
+}
+__all__ = (
     "FlextTargetLdapServiceRuntime",
     "FlextTargetLdapUtilitiesEntries",
     "FlextTargetLdapUtilitiesSettings",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTargetLdapServiceRuntime": ".service_runtime",
-        "FlextTargetLdapUtilitiesEntries": ".entries",
-        "FlextTargetLdapUtilitiesSettings": ".settings",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTargetLdapServiceRuntime",
-        "FlextTargetLdapUtilitiesEntries",
-        "FlextTargetLdapUtilitiesSettings",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

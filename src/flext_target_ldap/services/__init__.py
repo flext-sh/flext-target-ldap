@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext Target Ldap.services package.
 
 Copyright (c) 2026 Marlon Santa Cruz. All rights reserved.
@@ -16,11 +16,10 @@ if TYPE_CHECKING:
     from flext_target_ldap.services.sinks import FlextTargetLdapSinks
 
 
-__all__: tuple[str, ...] = ("FlextTargetLdapClient", "FlextTargetLdapSinks")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetLdapClient": ".client",
+    "FlextTargetLdapSinks": ".sinks",
+}
+__all__ = ("FlextTargetLdapClient", "FlextTargetLdapSinks")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTargetLdapClient": ".client", "FlextTargetLdapSinks": ".sinks"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

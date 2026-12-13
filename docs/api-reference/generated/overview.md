@@ -19,14 +19,14 @@
   :: Authentication/Directory :: LDAP, Typing :: Typed
 - Project class: `integration`
 - Keywords: `data-integration`, `etl`, `flext`, `ldap`, `singer`, `target`
-- Main facades: `FlextTargetLdap`, `FlextTargetLdapConfig`, `FlextTargetLdapConstants`,
-  `FlextTargetLdapModels`, `FlextTargetLdapProtocols`, `FlextTargetLdapSettings`,
-  `FlextTargetLdapTypes`, `FlextTargetLdapUtilities` (+1 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextTargetLdap`, `FlextTargetLdapConfig`,
-  `FlextTargetLdapConstants`, `FlextTargetLdapModels`, `FlextTargetLdapProtocols`,
-  `FlextTargetLdapSettings`, `FlextTargetLdapTypes`, `FlextTargetLdapUtilities`,
-  `FlextTargetLdapVersion`, `config` (+2 more)
+- Main facades: `FlextTargetLdapVersion`, `FlextTargetLdapConfig`,
+  `FlextTargetLdapSettings`, `FlextTargetLdap`, `FlextTargetLdapConstants`,
+  `FlextTargetLdapModels`, `FlextTargetLdapProtocols`, `FlextTargetLdapTypes` (+1 more)
+- Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `s`, `x`
+- Public symbol exports: `FlextTargetLdapVersion`, `FlextTargetLdapConfig`, `config`,
+  `FlextTargetLdapSettings`, `settings`, `FlextTargetLdap`, `main`,
+  `FlextTargetLdapConstants`, `FlextTargetLdapModels`, `FlextTargetLdapProtocols` (+2
+  more)
 - Exported module shortcuts: *none*
 - Generated module pages: `7`
 

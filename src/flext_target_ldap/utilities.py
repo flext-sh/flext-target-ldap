@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Singer target utilities for LDAP domain operations.
 
 Copyright (c) 2025 FLEXT Team. All rights reserved.

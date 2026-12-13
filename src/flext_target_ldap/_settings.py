@@ -16,6 +16,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
+from flext_core import FlextSettingsConfig
 from flext_meltano import FlextMeltanoSettings, m, t, u
 from typing_extensions import TypeForm
 
@@ -23,10 +24,12 @@ from typing_extensions import TypeForm
 class FlextTargetLdapSettings(FlextMeltanoSettings):
     """LDAP target settings; all project fields under ``settings.TargetLdap.*``."""
 
-    model_config: ClassVar[t.SettingsConfigDict] = m.SettingsConfigDict(
-        env_prefix="FLEXT_TARGET_LDAP_",
-        env_nested_delimiter="__",
-        extra="ignore",
+    model_config: ClassVar[t.SettingsConfigDict] = (
+        FlextSettingsConfig.SettingsConfigDict(
+            env_prefix="FLEXT_TARGET_LDAP_",
+            env_nested_delimiter="__",
+            extra="ignore",
+        )
     )
 
     class _TargetLdap(m.StrictModel):

@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext Target Ldap. Protocols package.
 
 Copyright (c) 2026 Marlon Santa Cruz. All rights reserved.
@@ -17,24 +17,15 @@ if TYPE_CHECKING:
     from flext_target_ldap._protocols.entities import FlextTargetLdapProtocolsEntities
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetLdapProtocolsBase": ".base",
+    "FlextTargetLdapProtocolsConfig": ".config",
+    "FlextTargetLdapProtocolsEntities": ".entities",
+}
+__all__ = (
     "FlextTargetLdapProtocolsBase",
     "FlextTargetLdapProtocolsConfig",
     "FlextTargetLdapProtocolsEntities",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTargetLdapProtocolsBase": ".base",
-        "FlextTargetLdapProtocolsConfig": ".config",
-        "FlextTargetLdapProtocolsEntities": ".entities",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTargetLdapProtocolsBase",
-        "FlextTargetLdapProtocolsConfig",
-        "FlextTargetLdapProtocolsEntities",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

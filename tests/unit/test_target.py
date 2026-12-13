@@ -7,9 +7,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_target_ldap import FlextTargetLdap
 from flext_target_ldap.services import FlextTargetLdapClient, FlextTargetLdapSinks
-from tests import c, m, t, tm, u
+from tests import FlextTargetLdap, c, m, t, tm, u
 
 
 class TestsFlextTargetLdapTarget:
@@ -23,11 +22,12 @@ class TestsFlextTargetLdapTarget:
             The console script exit code.
 
         """
-        result = u.Cli.run_raw(
-            [c.TargetLdap.Tests.CONSOLE_SCRIPT],
-            options=m.Cli.ProcessOptions(
+        result = u.Cli.run(
+            [c.Tests.CONSOLE_SCRIPT],
+            m.Cli.RunRequest(
                 input_data=message_lines,
                 remove_env_keys=("PYTHONPATH",),
+                check=False,
             ),
         )
         return tm.ok(result).outcome.raw_return_code
@@ -44,7 +44,7 @@ class TestsFlextTargetLdapTarget:
         """Test the declared sink factory builds the Singer drain sink."""
         sink = FlextTargetLdap.sink_factory(
             stream_name="users",
-            schema={},
+            schema={"properties": {"dn": {"type": "string"}}},
             target_config=ldap_settings_payload,
         )
         tm.that(sink, is_=u.TargetLdap.Sink)
@@ -66,6 +66,7 @@ class TestsFlextTargetLdapTarget:
         tm.that(tm.fail(result), has=f"No {identity_label} found")
 
     @staticmethod
+    @c.Tests.MARK.slow
     def test_record_without_stream_exits_non_zero() -> None:
         """Test a RECORD without ``stream`` fails the run."""
         exit_code = TestsFlextTargetLdapTarget.run_console(
@@ -74,12 +75,14 @@ class TestsFlextTargetLdapTarget:
         tm.that(exit_code, eq=1)
 
     @staticmethod
+    @c.Tests.MARK.slow
     def test_malformed_line_exits_non_zero() -> None:
         """Test a line that is not JSON fails the run."""
         exit_code = TestsFlextTargetLdapTarget.run_console("not a singer message\n")
         tm.that(exit_code, eq=1)
 
     @staticmethod
+    @c.Tests.MARK.slow
     def test_non_mapping_record_exits_non_zero() -> None:
         """Test a RECORD whose ``record`` is not a mapping fails the run."""
         exit_code = TestsFlextTargetLdapTarget.run_console(
