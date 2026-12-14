@@ -7,9 +7,14 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from flext_meltano import u
 
-from flext_target_ldap import FlextTargetLdapSettings, c, p, t
+from flext_target_ldap import FlextTargetLdapSettings, c
+
+if TYPE_CHECKING:
+    from flext_target_ldap import p, t
 
 
 class FlextTargetLdapUtilitiesSettings:

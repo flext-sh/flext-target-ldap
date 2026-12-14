@@ -9,9 +9,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
-from flext_target_ldap import FlextTargetLdap
+import flext_target_ldap
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 def main(args: Sequence[str] | None = None) -> int:
@@ -25,7 +28,7 @@ def main(args: Sequence[str] | None = None) -> int:
         ``SystemExit(1)`` from the base.
 
     """
-    exit_code: int = FlextTargetLdap().cli_main(args)
+    exit_code: int = flext_target_ldap.FlextTargetLdap().cli_main(args)
     return exit_code
 
 
