@@ -32,6 +32,7 @@ if TYPE_CHECKING:
     from flext_target_ldap.constants import FlextTargetLdapConstants, c
     from flext_target_ldap.models import FlextTargetLdapModels, m
     from flext_target_ldap.protocols import FlextTargetLdapProtocols, p
+    from flext_target_ldap.service_runtime import FlextTargetLdapSinger
     from flext_target_ldap.typings import FlextTargetLdapTypes, t
     from flext_target_ldap.utilities import FlextTargetLdapUtilities, u
 
@@ -43,6 +44,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextTargetLdapModels": ".models",
     "FlextTargetLdapProtocols": ".protocols",
     "FlextTargetLdapSettings": "._settings",
+    "FlextTargetLdapSinger": ".service_runtime",
     "FlextTargetLdapTypes": ".typings",
     "FlextTargetLdapUtilities": ".utilities",
     "FlextTargetLdapVersion": ".__version__",
@@ -76,6 +78,7 @@ __all__ = (
     "FlextTargetLdapModels",
     "FlextTargetLdapProtocols",
     "FlextTargetLdapSettings",
+    "FlextTargetLdapSinger",
     "FlextTargetLdapTypes",
     "FlextTargetLdapUtilities",
     "FlextTargetLdapVersion",
