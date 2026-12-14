@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_target_ldap
 import tests
 from flext_target_ldap import services
 from tests import c, t
@@ -48,7 +49,7 @@ class TestsFlextTargetLdapTarget:
             schema={"properties": {"dn": {"type": "string"}}},
             target_config=ldap_settings_payload,
         )
-        tests.tm.that(sink, is_=tests.u.TargetLdap.Sink)
+        tests.tm.that(sink, is_=flext_target_ldap.FlextTargetLdapSinger.Sink)
 
     @staticmethod
     def test_deleted_record_without_identity_fails_observably(

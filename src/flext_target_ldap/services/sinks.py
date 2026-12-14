@@ -285,9 +285,9 @@ class FlextTargetLdapSinks:
             target_config=normalized_config,
             directory=directory_factory(normalized_config),
         )
-        return u.TargetLdap.Sink.create(
+        return flext_target_ldap.FlextTargetLdapSinger.Sink.create(
             runtime_sink=runtime_sink,
-            target=u.TargetLdap.Target(
+            target=flext_target_ldap.FlextTargetLdapSinger.Target(
                 config=u.json_dict_adapter().validate_python(normalized_config),
                 validate_config=False,
             ),
