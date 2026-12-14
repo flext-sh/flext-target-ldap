@@ -11,10 +11,16 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Sequence
-from typing import ClassVar
+from typing import TYPE_CHECKING
 
-from flext_target_ldap import c, p, r, t, u
+import flext_target_ldap
+from flext_target_ldap import t, u
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from typing import ClassVar
+
+    from flext_target_ldap import p
 
 
 class FlextTargetLdapSinks:
@@ -73,7 +79,7 @@ class FlextTargetLdapSinks:
                 self.profile,
                 self.settings,
             )
-            return r[t.Ldap.OperationAttributes].ok(attributes)
+            return flext_target_ldap.r[t.Ldap.OperationAttributes].ok(attributes)
 
         def resolve_object_classes(
             self,
@@ -127,7 +133,7 @@ class FlextTargetLdapSinks:
             _ = context
             dn_result = self.build_dn(record)
             if dn_result.failure:
-                result = r[bool].from_failure(dn_result)
+                result = flext_target_ldap.r[bool].from_failure(dn_result)
             else:
                 result = self._process_record_with_dn(record, dn_result.value)
             return result
@@ -143,7 +149,7 @@ class FlextTargetLdapSinks:
                 The resulting ``p.Result[bool]``.
 
             """
-            if record.get(c.TargetLdap.KEY_DELETED_AT):
+            if record.get(flext_target_ldap.c.TargetLdap.KEY_DELETED_AT):
                 return self._delete_entry(dn)
             attributes = u.TargetLdap.entry_attributes(
                 record,
@@ -164,10 +170,15 @@ class FlextTargetLdapSinks:
                     self.profile.label,
                     dn,
                 )
-                return r[bool].ok(value=True)
-            if self.settings.get(c.TargetLdap.KEY_UPDATE_EXISTING_ENTRIES) is True:
+                return flext_target_ldap.r[bool].ok(value=True)
+            if (
+                self.settings.get(
+                    flext_target_ldap.c.TargetLdap.KEY_UPDATE_EXISTING_ENTRIES
+                )
+                is True
+            ):
                 return self._modify_entry(dn, attributes)
-            return r[bool].fail(
+            return flext_target_ldap.r[bool].fail(
                 f"Failed to add {self.profile.label} {dn}: {added.error}",
             )
 
@@ -184,7 +195,7 @@ class FlextTargetLdapSinks:
             """
             modified = self.directory.modify_entry(dn, attributes)
             if modified.failure:
-                return r[bool].fail(
+                return flext_target_ldap.r[bool].fail(
                     f"Failed to modify {self.profile.label} {dn}: {modified.error}",
                 )
             self._written_dns.add(dn)
@@ -193,7 +204,7 @@ class FlextTargetLdapSinks:
                 self.profile.label,
                 dn,
             )
-            return r[bool].ok(value=True)
+            return flext_target_ldap.r[bool].ok(value=True)
 
         def _delete_entry(self, dn: str) -> p.Result[bool]:
             """Delete the entry of a record marked deleted at the source.
@@ -204,7 +215,7 @@ class FlextTargetLdapSinks:
             """
             deleted = self.directory.delete_entry(dn)
             if deleted.failure:
-                return r[bool].fail(
+                return flext_target_ldap.r[bool].fail(
                     f"Failed to delete {self.profile.label} {dn}: {deleted.error}",
                 )
             self._written_dns.discard(dn)
@@ -213,7 +224,7 @@ class FlextTargetLdapSinks:
                 self.profile.label,
                 dn,
             )
-            return r[bool].ok(value=True)
+            return flext_target_ldap.r[bool].ok(value=True)
 
     @staticmethod
     def runtime_sink(

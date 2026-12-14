@@ -6,13 +6,15 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from pathlib import Path
-from typing import override
+from typing import TYPE_CHECKING, override
 
 from flext_meltano import u
 
 from flext_target_ldap import c, m, p, t
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class FlextTargetLdapServiceRuntime:

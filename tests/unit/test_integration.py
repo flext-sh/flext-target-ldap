@@ -9,8 +9,9 @@ from __future__ import annotations
 
 from uuid import uuid4
 
-from flext_target_ldap.services import FlextTargetLdapSinks
-from tests import c, p, t, tm, u
+import tests
+from flext_target_ldap import services
+from tests import c, p, t
 
 
 class TestsFlextTargetLdapIntegration:
@@ -25,13 +26,13 @@ class TestsFlextTargetLdapIntegration:
         ldap_base_dn: str,
     ) -> None:
         """Test a user record is added, modified on repeat, then deleted."""
-        profile = u.TargetLdap.entry_profile("users")
+        profile = tests.u.TargetLdap.entry_profile("users")
         identifier = f"flext-target-ldap-{uuid4().hex}"
         dn = f"{profile.rdn_attribute}={identifier},{ldap_base_dn}"
         record: t.TargetLdap.RecordPayload = dict.fromkeys(
             profile.field_mapping, identifier
         )
-        sink = FlextTargetLdapSinks.runtime_sink(
+        sink = services.FlextTargetLdapSinks.runtime_sink(
             stream_name="users",
             schema={},
             target_config=ldap_runtime_settings_payload,
@@ -39,26 +40,26 @@ class TestsFlextTargetLdapIntegration:
         )
         created = False
         try:
-            tm.ok(sink.process_record(record, {}))
+            tests.tm.ok(sink.process_record(record, {}))
             created = True
-            tm.ok(sink.process_record(record, {}))
+            tests.tm.ok(sink.process_record(record, {}))
 
             found = ldap_runtime_client.search_entry(
                 base_dn=ldap_base_dn,
                 search_filter=f"({profile.rdn_attribute}={identifier})",
                 attributes=(profile.rdn_attribute,),
             )
-            tm.that(len(tm.ok(found)), eq=1)
-            tm.that(found.value[0].dn_str, eq=dn)
+            tests.tm.that(len(tests.tm.ok(found)), eq=1)
+            tests.tm.that(found.value[0].dn_str, eq=dn)
 
-            tm.ok(sink.process_record({**record, "_sdc_deleted_at": True}, {}))
+            tests.tm.ok(sink.process_record({**record, "_sdc_deleted_at": True}, {}))
             created = False
             absent = ldap_runtime_client.search_entry(
                 base_dn=ldap_base_dn,
                 search_filter=f"({profile.rdn_attribute}={identifier})",
                 attributes=(profile.rdn_attribute,),
             )
-            tm.that(tm.ok(absent), empty=True)
+            tests.tm.that(tests.tm.ok(absent), empty=True)
         finally:
             if created:
-                tm.ok(ldap_runtime_client.delete_entry(dn))
+                tests.tm.ok(ldap_runtime_client.delete_entry(dn))

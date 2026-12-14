@@ -9,7 +9,8 @@ from __future__ import annotations
 
 from uuid import uuid4
 
-from tests import c, p, settings, t, tm
+import tests
+from tests import c, p, t
 
 
 class TestsFlextTargetLdapClient:
@@ -20,22 +21,22 @@ class TestsFlextTargetLdapClient:
         ldap_client: p.TargetLdap.Client,
     ) -> None:
         """Test client reflects production settings."""
-        configured = settings.TargetLdap
-        tm.that(ldap_client.host, eq=configured.host)
-        tm.that(ldap_client.port, eq=configured.port)
-        tm.that(ldap_client.bind_dn, eq=configured.bind_dn)
-        tm.that(ldap_client.password, eq=configured.bind_password)
-        tm.that(ldap_client.use_ssl, eq=configured.use_ssl)
-        tm.that(ldap_client.timeout, eq=configured.timeout)
+        configured = tests.settings.TargetLdap
+        tests.tm.that(ldap_client.host, eq=configured.host)
+        tests.tm.that(ldap_client.port, eq=configured.port)
+        tests.tm.that(ldap_client.bind_dn, eq=configured.bind_dn)
+        tests.tm.that(ldap_client.password, eq=configured.bind_password)
+        tests.tm.that(ldap_client.use_ssl, eq=configured.use_ssl)
+        tests.tm.that(ldap_client.timeout, eq=configured.timeout)
 
     @staticmethod
     def test_server_uri_reflects_production_settings(
         ldap_client: p.TargetLdap.Client,
     ) -> None:
         """Test server uri reflects production settings."""
-        configured = settings.TargetLdap
+        configured = tests.settings.TargetLdap
         scheme = "ldaps" if configured.use_ssl else "ldap"
-        tm.that(
+        tests.tm.that(
             ldap_client.server_uri,
             eq=f"{scheme}://{configured.host}:{configured.port}",
         )
@@ -48,12 +49,12 @@ class TestsFlextTargetLdapClient:
     ) -> None:
         """Test connect and disconnect reach configured runtime."""
         connected = ldap_runtime_client.connect()
-        tm.ok(connected)
-        tm.ok(connected.value)
+        tests.tm.ok(connected)
+        tests.tm.ok(connected.value)
 
         disconnected = ldap_runtime_client.disconnect()
-        tm.ok(disconnected)
-        tm.ok(disconnected.value)
+        tests.tm.ok(disconnected)
+        tests.tm.ok(disconnected.value)
 
     @staticmethod
     @c.Tests.MARK.docker
@@ -72,25 +73,25 @@ class TestsFlextTargetLdapClient:
                 object_classes=("inetOrgPerson", "person", "top"),
                 attributes={"cn": identifier, "sn": identifier},
             )
-            tm.ok(added)
+            tests.tm.ok(added)
             created = True
 
             changes: t.Ldap.OperationAttributes = {"mail": f"{identifier}@flext.local"}
             modified = ldap_runtime_client.modify_entry(dn=dn, changes=changes)
-            tm.ok(modified)
+            tests.tm.ok(modified)
 
             found = ldap_runtime_client.search_entry(
                 base_dn=ldap_base_dn,
                 search_filter=f"(uid={identifier})",
                 attributes=("cn", "mail"),
             )
-            tm.ok(found)
+            tests.tm.ok(found)
             entries = found.value
-            tm.that(len(entries), eq=1)
-            tm.that(entries[0].dn_str, eq=dn)
+            tests.tm.that(len(entries), eq=1)
+            tests.tm.that(entries[0].dn_str, eq=dn)
 
             deleted = ldap_runtime_client.delete_entry(dn)
-            tm.ok(deleted)
+            tests.tm.ok(deleted)
             created = False
 
             absent = ldap_runtime_client.search_entry(
@@ -98,8 +99,8 @@ class TestsFlextTargetLdapClient:
                 search_filter=f"(uid={identifier})",
                 attributes=("cn",),
             )
-            tm.ok(absent)
-            tm.that(absent.value, empty=True)
+            tests.tm.ok(absent)
+            tests.tm.that(absent.value, empty=True)
         finally:
             if created:
-                tm.ok(ldap_runtime_client.delete_entry(dn))
+                tests.tm.ok(ldap_runtime_client.delete_entry(dn))
