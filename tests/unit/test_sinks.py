@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_infra
+
 import tests
 from flext_target_ldap import services
 from tests import c, t
@@ -82,7 +84,7 @@ class TestsFlextTargetLdapSinks:
             tests.tm.ok(result)
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             ("dn", "attributes", "object_classes", "expected_message"),
             [
                 ("", {"cn": ["test"]}, ["person"], "DN cannot be empty"),
@@ -120,7 +122,7 @@ class TestsFlextTargetLdapSinks:
         """Behavior contract for streams with a declared entry profile."""
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             "stream_name",
             ["users", "groups", "organizational_units"],
         )
@@ -145,7 +147,7 @@ class TestsFlextTargetLdapSinks:
             )
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             "stream_name",
             ["users", "groups", "organizational_units"],
         )
@@ -182,7 +184,7 @@ class TestsFlextTargetLdapSinks:
             )
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             "stream_name",
             ["users", "groups", "organizational_units"],
         )
@@ -220,7 +222,7 @@ class TestsFlextTargetLdapSinks:
             tests.tm.that(attributes[profile.field_mapping[field]], eq=["one", "two"])
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             "stream_name",
             ["users", "groups", "organizational_units"],
         )
@@ -313,7 +315,7 @@ class TestsFlextTargetLdapSinks:
             tests.tm.that(attributes, lacks="dn")
 
         @staticmethod
-        @c.Tests.MARK.parametrize(
+        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
             ("declared", "expected"),
             [
                 (["customClass", "top"], ["customClass", "top"]),

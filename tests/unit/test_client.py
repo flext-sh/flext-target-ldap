@@ -9,8 +9,10 @@ from __future__ import annotations
 
 from uuid import uuid4
 
+import flext_infra
+
 import tests
-from tests import c, p, t
+from tests import p, t
 
 
 class TestsFlextTargetLdapClient:
@@ -42,8 +44,8 @@ class TestsFlextTargetLdapClient:
         )
 
     @staticmethod
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
     def test_connect_and_disconnect_reach_configured_runtime(
         ldap_runtime_client: p.TargetLdap.Client,
     ) -> None:
@@ -57,8 +59,8 @@ class TestsFlextTargetLdapClient:
         tests.tm.ok(disconnected.value)
 
     @staticmethod
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
     def test_entry_lifecycle_is_observable_in_configured_runtime(
         ldap_runtime_client: p.TargetLdap.Client,
         ldap_base_dn: str,

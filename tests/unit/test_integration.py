@@ -9,17 +9,19 @@ from __future__ import annotations
 
 from uuid import uuid4
 
+import flext_infra
+
 import tests
 from flext_target_ldap import services
-from tests import c, p, t
+from tests import p, t
 
 
 class TestsFlextTargetLdapIntegration:
     """Observable target-to-LDAP persistence contract."""
 
     @staticmethod
-    @c.Tests.MARK.docker
-    @c.Tests.MARK.integration
+    @flext_infra.FlextInfraTestRunner.nodes.mark.docker
+    @flext_infra.FlextInfraTestRunner.nodes.mark.integration
     def test_users_record_is_added_modified_and_deleted(
         ldap_runtime_settings_payload: t.TargetLdap.SettingsPayload,
         ldap_runtime_client: p.TargetLdap.Client,

@@ -7,6 +7,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 import flext_target_ldap
 import tests
 from flext_target_ldap import services
@@ -68,7 +70,7 @@ class TestsFlextTargetLdapTarget:
         tests.tm.that(tests.tm.fail(result), has=f"No {identity_label} found")
 
     @staticmethod
-    @c.Tests.MARK.slow
+    @flext_infra.FlextInfraTestRunner.nodes.mark.slow
     def test_record_without_stream_exits_non_zero() -> None:
         """Test a RECORD without ``stream`` fails the run."""
         exit_code = TestsFlextTargetLdapTarget.run_console(
@@ -77,14 +79,14 @@ class TestsFlextTargetLdapTarget:
         tests.tm.that(exit_code, eq=1)
 
     @staticmethod
-    @c.Tests.MARK.slow
+    @flext_infra.FlextInfraTestRunner.nodes.mark.slow
     def test_malformed_line_exits_non_zero() -> None:
         """Test a line that is not JSON fails the run."""
         exit_code = TestsFlextTargetLdapTarget.run_console("not a singer message\n")
         tests.tm.that(exit_code, eq=1)
 
     @staticmethod
-    @c.Tests.MARK.slow
+    @flext_infra.FlextInfraTestRunner.nodes.mark.slow
     def test_non_mapping_record_exits_non_zero() -> None:
         """Test a RECORD whose ``record`` is not a mapping fails the run."""
         exit_code = TestsFlextTargetLdapTarget.run_console(
