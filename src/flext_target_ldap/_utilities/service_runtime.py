@@ -9,9 +9,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, override
 
+import flext_meltano
 from flext_meltano import u
 
-from flext_target_ldap import c, m, p, t
+from flext_target_ldap import c, p, t
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -20,12 +21,12 @@ if TYPE_CHECKING:
 class FlextTargetLdapServiceRuntime:
     """Service-runtime adapters used by the target-ldap facade."""
 
-    class Target(m.Meltano.SingerTargetBase):
+    class Target(flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase):
         """Minimal Singer target used by the service facade."""
 
         name = c.TargetLdap.TARGET_NAME
 
-    class Sink(m.Meltano.SingerSinkBase):
+    class Sink(flext_meltano.FlextMeltanoSingerSdk.SingerSinkBase):
         """Singer sink adapter that delegates to the LDAP runtime sink."""
 
         name = "target-ldap-sink"
@@ -37,7 +38,7 @@ class FlextTargetLdapServiceRuntime:
             cls,
             *,
             runtime_sink: p.TargetLdap.Sink,
-            target: m.Meltano.SingerTargetBase,
+            target: flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase,
             stream_name: str,
             schema: t.TargetLdap.MutableSchemaPayload,
             key_properties: Sequence[str],
