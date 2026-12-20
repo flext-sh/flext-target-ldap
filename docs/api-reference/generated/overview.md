@@ -21,14 +21,14 @@
 - Keywords: `data-integration`, `etl`, `flext`, `ldap`, `singer`, `target`
 - Main facades: `FlextTargetLdapVersion`, `FlextTargetLdapConfig`,
   `FlextTargetLdapSettings`, `FlextTargetLdap`, `FlextTargetLdapConstants`,
-  `FlextTargetLdapModels`, `FlextTargetLdapProtocols`, `FlextTargetLdapTypes` (+1 more)
+  `FlextTargetLdapModels`, `FlextTargetLdapProtocols`, `FlextTargetLdapSinger` (+2 more)
 - Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `s`, `x`
 - Public symbol exports: `FlextTargetLdapVersion`, `FlextTargetLdapConfig`, `config`,
   `FlextTargetLdapSettings`, `settings`, `FlextTargetLdap`, `main`,
-  `FlextTargetLdapConstants`, `FlextTargetLdapModels`, `FlextTargetLdapProtocols` (+2
+  `FlextTargetLdapConstants`, `FlextTargetLdapModels`, `FlextTargetLdapProtocols` (+3
   more)
 - Exported module shortcuts: *none*
-- Generated module pages: `7`
+- Generated module pages: `8`
 
 ## Next Pages
 

@@ -29,7 +29,7 @@ This section is generated from public exports and real docstrings.
 
 - Primary facades: `FlextTargetLdapVersion`, `FlextTargetLdapConfig`,
   `FlextTargetLdapSettings`, `FlextTargetLdap`, `FlextTargetLdapConstants`,
-  `FlextTargetLdapModels` (+3 more)
-- Generated module pages: `7`
+  `FlextTargetLdapModels` (+4 more)
+- Generated module pages: `8`
 
 Back to [project docs](../index.md).
