@@ -13,8 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import flext_target_ldap
-from flext_target_ldap import t, u
+from flext_target_ldap import FlextTargetLdapSinger, c, r, t, u
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -79,7 +78,7 @@ class FlextTargetLdapSinks:
                 self.profile,
                 self.settings,
             )
-            return flext_target_ldap.r[t.Ldap.OperationAttributes].ok(attributes)
+            return r[t.Ldap.OperationAttributes].ok(attributes)
 
         def resolve_object_classes(
             self,
@@ -133,7 +132,7 @@ class FlextTargetLdapSinks:
             _ = context
             dn_result = self.build_dn(record)
             if dn_result.failure:
-                result = flext_target_ldap.r[bool].from_failure(dn_result)
+                result = r[bool].from_failure(dn_result)
             else:
                 result = self._process_record_with_dn(record, dn_result.value)
             return result
@@ -149,7 +148,7 @@ class FlextTargetLdapSinks:
                 The resulting ``p.Result[bool]``.
 
             """
-            if record.get(flext_target_ldap.c.TargetLdap.KEY_DELETED_AT):
+            if record.get(c.TargetLdap.KEY_DELETED_AT):
                 return self._delete_entry(dn)
             attributes = u.TargetLdap.entry_attributes(
                 record,
@@ -170,15 +169,10 @@ class FlextTargetLdapSinks:
                     self.profile.label,
                     dn,
                 )
-                return flext_target_ldap.r[bool].ok(value=True)
-            if (
-                self.settings.get(
-                    flext_target_ldap.c.TargetLdap.KEY_UPDATE_EXISTING_ENTRIES
-                )
-                is True
-            ):
+                return r[bool].ok(value=True)
+            if self.settings.get(c.TargetLdap.KEY_UPDATE_EXISTING_ENTRIES) is True:
                 return self._modify_entry(dn, attributes)
-            return flext_target_ldap.r[bool].fail(
+            return r[bool].fail(
                 f"Failed to add {self.profile.label} {dn}: {added.error}",
             )
 
@@ -195,7 +189,7 @@ class FlextTargetLdapSinks:
             """
             modified = self.directory.modify_entry(dn, attributes)
             if modified.failure:
-                return flext_target_ldap.r[bool].fail(
+                return r[bool].fail(
                     f"Failed to modify {self.profile.label} {dn}: {modified.error}",
                 )
             self._written_dns.add(dn)
@@ -204,7 +198,7 @@ class FlextTargetLdapSinks:
                 self.profile.label,
                 dn,
             )
-            return flext_target_ldap.r[bool].ok(value=True)
+            return r[bool].ok(value=True)
 
         def _delete_entry(self, dn: str) -> p.Result[bool]:
             """Delete the entry of a record marked deleted at the source.
@@ -215,7 +209,7 @@ class FlextTargetLdapSinks:
             """
             deleted = self.directory.delete_entry(dn)
             if deleted.failure:
-                return flext_target_ldap.r[bool].fail(
+                return r[bool].fail(
                     f"Failed to delete {self.profile.label} {dn}: {deleted.error}",
                 )
             self._written_dns.discard(dn)
@@ -224,13 +218,14 @@ class FlextTargetLdapSinks:
                 self.profile.label,
                 dn,
             )
-            return flext_target_ldap.r[bool].ok(value=True)
+            return r[bool].ok(value=True)
 
     @staticmethod
     def runtime_sink(
         *,
         stream_name: str,
         schema: t.TargetLdap.SchemaPayload,
+        key_properties: Sequence[str],
         target_config: t.TargetLdap.SettingsPayload,
         directory: p.TargetLdap.Directory,
     ) -> FlextTargetLdapSinks.Sink:
@@ -239,6 +234,7 @@ class FlextTargetLdapSinks:
         Args:
             stream_name: Singer stream the sink writes.
             schema: Singer schema of the stream.
+            key_properties: Singer key properties of the stream.
             target_config: Flat target settings payload.
             directory: Directory capability the sink writes through.
 
@@ -251,7 +247,7 @@ class FlextTargetLdapSinks:
             settings=target_config,
             stream_name=stream_name,
             schema=schema,
-            key_properties=[],
+            key_properties=key_properties,
         )
 
     @staticmethod
@@ -259,6 +255,7 @@ class FlextTargetLdapSinks:
         *,
         stream_name: str,
         schema: t.JsonMapping,
+        key_properties: Sequence[str],
         target_config: t.JsonMapping,
         directory_factory: p.TargetLdap.DirectoryFactory,
     ) -> p.Meltano.SingerDrainSink:
@@ -270,6 +267,7 @@ class FlextTargetLdapSinks:
         Args:
             stream_name: Singer stream the sink drains.
             schema: Singer schema of the stream.
+            key_properties: Singer key properties of the stream.
             target_config: Flat target settings payload.
             directory_factory: Builds the directory capability from settings.
 
@@ -282,18 +280,19 @@ class FlextTargetLdapSinks:
         runtime_sink = FlextTargetLdapSinks.runtime_sink(
             stream_name=stream_name,
             schema=normalized_schema,
+            key_properties=key_properties,
             target_config=normalized_config,
             directory=directory_factory(normalized_config),
         )
-        return flext_target_ldap.FlextTargetLdapSinger.Sink.create(
+        return FlextTargetLdapSinger.Sink.create(
             runtime_sink=runtime_sink,
-            target=flext_target_ldap.FlextTargetLdapSinger.Target(
+            target=FlextTargetLdapSinger.Target(
                 config=u.json_dict_adapter().validate_python(normalized_config),
                 validate_config=False,
             ),
             stream_name=stream_name,
             schema=normalized_schema,
-            key_properties=[],
+            key_properties=key_properties,
         )
 
 

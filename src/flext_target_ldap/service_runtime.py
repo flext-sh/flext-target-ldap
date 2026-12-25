@@ -8,8 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
 
-import flext_meltano
-from flext_meltano import u
+from flext_meltano import FlextMeltanoSingerSdk, u
 
 from flext_target_ldap import c, p, t
 
@@ -20,12 +19,12 @@ if TYPE_CHECKING:
 class FlextTargetLdapSinger:
     """Native target classes loaded by the sink factory."""
 
-    class Target(flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase):
+    class Target(FlextMeltanoSingerSdk.SingerTargetBase):
         """Minimal Singer target used by the service facade."""
 
         name = c.TargetLdap.TARGET_NAME
 
-    class Sink(flext_meltano.FlextMeltanoSingerSdk.SingerSinkBase):
+    class Sink(FlextMeltanoSingerSdk.SingerSinkBase):
         """Singer sink adapter that delegates to the LDAP runtime sink."""
 
         name = "target-ldap-sink"
@@ -37,7 +36,7 @@ class FlextTargetLdapSinger:
             cls,
             *,
             runtime_sink: p.TargetLdap.Sink,
-            target: flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase,
+            target: FlextMeltanoSingerSdk.SingerTargetBase,
             stream_name: str,
             schema: t.TargetLdap.MutableSchemaPayload,
             key_properties: Sequence[str],
