@@ -14,8 +14,7 @@ from typing import TYPE_CHECKING
 
 from flext_ldap import ldap
 
-import flext_target_ldap
-from flext_target_ldap import m, p, u
+from flext_target_ldap import m, p, r, u
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -110,7 +109,7 @@ class FlextTargetLdapClient:
         FlextTargetLdapClient.logger.info("Adding LDAP entry: %s", dn)
         connect_result = self._api.connect(self.settings)
         if connect_result.failure:
-            return flext_target_ldap.r[bool].fail_op("Connection", connect_result.error)
+            return r[bool].fail_op("Connection", connect_result.error)
         try:
             result = self._api.add(
                 u.TargetLdap.ldif_entry(dn, attributes, object_classes),
@@ -118,10 +117,8 @@ class FlextTargetLdapClient:
         finally:
             self._api.disconnect()
         if result.success:
-            return flext_target_ldap.r[bool].ok(value=True)
-        return flext_target_ldap.r[bool].fail(
-            f"LDAP add failed for {dn}: {result.error}"
-        )
+            return r[bool].ok(value=True)
+        return r[bool].fail(f"LDAP add failed for {dn}: {result.error}")
 
     def connect(self) -> p.Result[bool]:
         """Validate connectivity to the configured LDAP server.
@@ -132,14 +129,14 @@ class FlextTargetLdapClient:
         """
         connect_result = self._api.connect(self.settings)
         if connect_result.failure:
-            return flext_target_ldap.r[bool].fail_op("Connection", connect_result.error)
+            return r[bool].fail_op("Connection", connect_result.error)
         self._api.disconnect()
         FlextTargetLdapClient.logger.info(
             "LDAP connectivity validated for %s:%s",
             self.settings.host,
             self.settings.port,
         )
-        return flext_target_ldap.r[bool].ok(value=True)
+        return r[bool].ok(value=True)
 
     def delete_entry(self, dn: str) -> p.Result[bool]:
         """Delete one LDAP entry.
@@ -152,20 +149,18 @@ class FlextTargetLdapClient:
 
         """
         if not dn:
-            return flext_target_ldap.r[bool].fail("DN required")
+            return r[bool].fail("DN required")
         FlextTargetLdapClient.logger.info("Deleting LDAP entry: %s", dn)
         connect_result = self._api.connect(self.settings)
         if connect_result.failure:
-            return flext_target_ldap.r[bool].fail_op("Connection", connect_result.error)
+            return r[bool].fail_op("Connection", connect_result.error)
         try:
             result = self._api.delete(dn)
         finally:
             self._api.disconnect()
         if result.success:
-            return flext_target_ldap.r[bool].ok(value=True)
-        return flext_target_ldap.r[bool].fail(
-            f"LDAP delete failed for {dn}: {result.error}"
-        )
+            return r[bool].ok(value=True)
+        return r[bool].fail(f"LDAP delete failed for {dn}: {result.error}")
 
     def disconnect(self) -> p.Result[bool]:
         """Disconnect the flext-ldap session.
@@ -175,7 +170,7 @@ class FlextTargetLdapClient:
 
         """
         self._api.disconnect()
-        return flext_target_ldap.r[bool].ok(value=True)
+        return r[bool].ok(value=True)
 
     def modify_entry(
         self,
@@ -195,16 +190,14 @@ class FlextTargetLdapClient:
         FlextTargetLdapClient.logger.info("Modifying LDAP entry: %s", dn)
         connect_result = self._api.connect(self.settings)
         if connect_result.failure:
-            return flext_target_ldap.r[bool].fail_op("Connection", connect_result.error)
+            return r[bool].fail_op("Connection", connect_result.error)
         try:
             result = self._api.modify(dn, u.TargetLdap.modify_changes(changes))
         finally:
             self._api.disconnect()
         if result.success:
-            return flext_target_ldap.r[bool].ok(value=True)
-        return flext_target_ldap.r[bool].fail(
-            f"Failed to modify entry {dn}: {result.error}"
-        )
+            return r[bool].ok(value=True)
+        return r[bool].fail(f"Failed to modify entry {dn}: {result.error}")
 
     def search_entry(
         self,
@@ -225,12 +218,10 @@ class FlextTargetLdapClient:
 
         """
         if not base_dn:
-            return flext_target_ldap.r[list[p.Ldif.Entry]].fail("Base DN required")
+            return r[list[p.Ldif.Entry]].fail("Base DN required")
         connect_result = self._api.connect(self.settings)
         if connect_result.failure:
-            return flext_target_ldap.r[list[p.Ldif.Entry]].fail_op(
-                "Connection", connect_result.error
-            )
+            return r[list[p.Ldif.Entry]].fail_op("Connection", connect_result.error)
         try:
             result = self._api.search(
                 m.Ldap.SearchOptions(
@@ -242,10 +233,8 @@ class FlextTargetLdapClient:
         finally:
             self._api.disconnect()
         if result.failure:
-            return flext_target_ldap.r[list[p.Ldif.Entry]].fail_op(
-                "Search", result.error
-            )
-        return flext_target_ldap.r[list[p.Ldif.Entry]].ok(list(result.value.entries))
+            return r[list[p.Ldif.Entry]].fail_op("Search", result.error)
+        return r[list[p.Ldif.Entry]].ok(list(result.value.entries))
 
 
 __all__: list[str] = ["FlextTargetLdapClient"]

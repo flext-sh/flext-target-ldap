@@ -15,8 +15,7 @@ from typing import TYPE_CHECKING
 
 from flext_meltano import r
 
-import flext_target_ldap
-from flext_target_ldap import FlextTargetLdapSettings, c, m, t
+from flext_target_ldap import FlextTargetLdapSettings, c, config, m, t
 
 if TYPE_CHECKING:
     from flext_target_ldap import p
@@ -53,9 +52,7 @@ class FlextTargetLdapUtilitiesEntries:
             when the stream declares none.
 
         """
-        rules = m.TargetLdap.Rules.model_validate(
-            (flext_target_ldap.config).TargetLdap.model_dump()
-        )
+        rules = m.TargetLdap.Rules.model_validate((config).TargetLdap.model_dump())
         if stream_name in rules.entry_profiles:
             return rules.entry_profiles[stream_name]
         return rules.default_entry_profile

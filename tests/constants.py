@@ -8,22 +8,11 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import os
 from typing import ClassVar
 
 from flext_tests import FlextTestsConstants
 
 from tests import FlextTargetLdapConstants
-
-
-def _docker_admin_password() -> str:
-    """Resolve the shared test LDAP admin password (env override allowed).
-
-    Returns:
-        The resulting ``str``.
-
-    """
-    return os.getenv("FLEXT_LDAP_TEST_DOCKER_ADMIN_PASSWORD", "") or "admin123"
 
 
 class TestsFlextTargetLdapConstants(FlextTargetLdapConstants, FlextTestsConstants):
@@ -45,7 +34,6 @@ class TestsFlextTargetLdapConstants(FlextTargetLdapConstants, FlextTestsConstant
         # container.
         DOCKER_BASE_DN: ClassVar[str] = "dc=flext,dc=local"
         DOCKER_ADMIN_DN: ClassVar[str] = "cn=admin,dc=flext,dc=local"
-        DOCKER_ADMIN_PASSWORD: ClassVar[str] = _docker_admin_password()
 
 
 c = TestsFlextTargetLdapConstants

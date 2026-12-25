@@ -11,8 +11,7 @@ from typing import Annotated
 
 from flext_tests import FlextTestsSettings
 
-from flext_target_ldap import FlextTargetLdapSettings
-from tests import c, m, t
+from tests import FlextTargetLdapSettings, c, m, t
 
 
 class TestsFlextTargetLdapSettings(FlextTargetLdapSettings, FlextTestsSettings):
