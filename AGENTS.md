@@ -62,8 +62,8 @@ src/flext_target_ldap/
   router, not by this target.
 - Failures surface as `r.fail` through the base drain, and `cli_main` exits with
   status 1.
-- The console script reads no configuration-file argument: the base `cli_main` ignores
-  its arguments, and `sink_factory` receives the service `settings_overrides`.
+- The console script reads `--config FILE`, a flat JSON of target settings; standard
+  output carries only the loaded positions.
 
 ## Anti-Patterns / Gotchas
 
