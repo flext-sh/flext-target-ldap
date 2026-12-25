@@ -17,14 +17,14 @@ from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
 from flext_core import FlextSettingsConfig
-from flext_meltano import FlextMeltanoSettings, m, t, u
+from flext_meltano import FlextMeltanoSettings, m, u
 from typing_extensions import TypeForm
 
 
 class FlextTargetLdapSettings(FlextMeltanoSettings):
     """LDAP target settings; all project fields under ``settings.TargetLdap.*``."""
 
-    model_config: ClassVar[t.SettingsConfigDict] = (
+    model_config: ClassVar[FlextSettingsConfig.SettingsConfigDict] = (
         FlextSettingsConfig.SettingsConfigDict(
             env_prefix="FLEXT_TARGET_LDAP_",
             env_nested_delimiter="__",
