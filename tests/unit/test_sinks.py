@@ -11,11 +11,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-import tests
-from flext_target_ldap import services
-from tests import c, t
+from tests import FlextTargetLdapClient, FlextTargetLdapSinks, c, t, tm, u
 
 if TYPE_CHECKING:
     from tests import p
@@ -41,11 +39,12 @@ class TestsFlextTargetLdapSinks:
             "base_dn": c.Tests.SAMPLE_BASE_DN,
             **updates,
         }
-        return services.FlextTargetLdapSinks.runtime_sink(
+        return FlextTargetLdapSinks.runtime_sink(
             stream_name=stream_name,
             schema={"properties": {"dn": {"type": "string"}}},
+            key_properties=(),
             target_config=settings,
-            directory=services.FlextTargetLdapClient(settings=settings),
+            directory=FlextTargetLdapClient(settings=settings),
         )
 
     class TestsEntryValidation:
@@ -61,10 +60,10 @@ class TestsFlextTargetLdapSinks:
                 ldap_settings_payload,
                 {},
             )
-            tests.tm.that(sink.stream_name, eq="test_stream")
+            tm.that(sink.stream_name, eq="test_stream")
             properties = sink.schema.get("properties")
-            tests.tm.that(properties, is_=dict)
-            tests.tm.that(properties, has="dn")
+            tm.that(properties, is_=dict)
+            tm.that(properties, has="dn")
 
         @staticmethod
         def test_validate_entry_success(
@@ -81,10 +80,10 @@ class TestsFlextTargetLdapSinks:
                 {"cn": ["test"]},
                 ["person", "top"],
             )
-            tests.tm.ok(result)
+            tm.ok(result)
 
         @staticmethod
-        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        @FlextInfraTestRunner.nodes.mark.parametrize(
             ("dn", "attributes", "object_classes", "expected_message"),
             [
                 ("", {"cn": ["test"]}, ["person"], "DN cannot be empty"),
@@ -116,13 +115,13 @@ class TestsFlextTargetLdapSinks:
                 {},
             )
             result = sink.validate_entry(dn, attributes, object_classes)
-            tests.tm.that(tests.tm.fail(result), has=expected_message)
+            tm.that(tm.fail(result), has=expected_message)
 
     class TestsDeclaredStreams:
         """Behavior contract for streams with a declared entry profile."""
 
         @staticmethod
-        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        @FlextInfraTestRunner.nodes.mark.parametrize(
             "stream_name",
             ["users", "groups", "organizational_units"],
         )
@@ -131,7 +130,7 @@ class TestsFlextTargetLdapSinks:
             stream_name: str,
         ) -> None:
             """Test the DN uses the profile RDN and first identity field."""
-            profile = tests.u.TargetLdap.entry_profile(stream_name)
+            profile = u.TargetLdap.entry_profile(stream_name)
             base_dn = c.Tests.SAMPLE_BASE_DN
             sink = TestsFlextTargetLdapSinks.build_sink(
                 stream_name,
@@ -141,13 +140,13 @@ class TestsFlextTargetLdapSinks:
             record: t.TargetLdap.RecordPayload = {
                 profile.identity_fields[0]: "entry1",
             }
-            tests.tm.ok(
+            tm.ok(
                 sink.build_dn(record),
                 eq=f"{profile.rdn_attribute}=entry1,{base_dn}",
             )
 
         @staticmethod
-        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        @FlextInfraTestRunner.nodes.mark.parametrize(
             "stream_name",
             ["users", "groups", "organizational_units"],
         )
@@ -156,16 +155,14 @@ class TestsFlextTargetLdapSinks:
             stream_name: str,
         ) -> None:
             """Test a record without any identity field has no DN."""
-            profile = tests.u.TargetLdap.entry_profile(stream_name)
+            profile = u.TargetLdap.entry_profile(stream_name)
             sink = TestsFlextTargetLdapSinks.build_sink(
                 stream_name,
                 ldap_settings_payload,
                 {},
             )
             result = sink.build_dn({"unmapped_field": "value"})
-            tests.tm.that(
-                tests.tm.fail(result), has=f"No {profile.identity_label} found"
-            )
+            tm.that(tm.fail(result), has=f"No {profile.identity_label} found")
 
         @staticmethod
         def test_explicit_dn_wins(
@@ -178,13 +175,13 @@ class TestsFlextTargetLdapSinks:
                 {},
             )
             explicit_dn = f"uid=explicit,{c.Tests.SAMPLE_BASE_DN}"
-            tests.tm.ok(
+            tm.ok(
                 sink.build_dn({"dn": explicit_dn, "username": "x"}),
                 eq=explicit_dn,
             )
 
         @staticmethod
-        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        @FlextInfraTestRunner.nodes.mark.parametrize(
             "stream_name",
             ["users", "groups", "organizational_units"],
         )
@@ -193,7 +190,7 @@ class TestsFlextTargetLdapSinks:
             stream_name: str,
         ) -> None:
             """Test mapped record fields become their declared attributes."""
-            profile = tests.u.TargetLdap.entry_profile(stream_name)
+            profile = u.TargetLdap.entry_profile(stream_name)
             sink = TestsFlextTargetLdapSinks.build_sink(
                 stream_name,
                 ldap_settings_payload,
@@ -202,27 +199,27 @@ class TestsFlextTargetLdapSinks:
             record: t.TargetLdap.RecordPayload = {
                 field: f"value-{field}" for field in profile.field_mapping
             }
-            attributes = tests.tm.ok(sink.build_attributes(record))
+            attributes = tm.ok(sink.build_attributes(record))
             for field, attribute in profile.field_mapping.items():
-                tests.tm.that(attributes[attribute], eq=[f"value-{field}"])
+                tm.that(attributes[attribute], eq=[f"value-{field}"])
 
         @staticmethod
         def test_build_attributes_keeps_multiple_values(
             ldap_settings_payload: t.TargetLdap.SettingsPayload,
         ) -> None:
             """Test list values stay multi-valued attributes."""
-            profile = tests.u.TargetLdap.entry_profile("users")
+            profile = u.TargetLdap.entry_profile("users")
             field = next(iter(profile.field_mapping))
             sink = TestsFlextTargetLdapSinks.build_sink(
                 "users",
                 ldap_settings_payload,
                 {},
             )
-            attributes = tests.tm.ok(sink.build_attributes({field: ["one", "two"]}))
-            tests.tm.that(attributes[profile.field_mapping[field]], eq=["one", "two"])
+            attributes = tm.ok(sink.build_attributes({field: ["one", "two"]}))
+            tm.that(attributes[profile.field_mapping[field]], eq=["one", "two"])
 
         @staticmethod
-        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        @FlextInfraTestRunner.nodes.mark.parametrize(
             "stream_name",
             ["users", "groups", "organizational_units"],
         )
@@ -231,7 +228,7 @@ class TestsFlextTargetLdapSinks:
             stream_name: str,
         ) -> None:
             """Test every entry carries the profile's required classes."""
-            profile = tests.u.TargetLdap.entry_profile(stream_name)
+            profile = u.TargetLdap.entry_profile(stream_name)
             sink = TestsFlextTargetLdapSinks.build_sink(
                 stream_name,
                 ldap_settings_payload,
@@ -239,23 +236,23 @@ class TestsFlextTargetLdapSinks:
             )
             classes = sink.resolve_object_classes({})
             for required in profile.required_object_classes:
-                tests.tm.that(classes, has=required)
+                tm.that(classes, has=required)
 
         @staticmethod
         def test_object_classes_follow_configured_setting(
             ldap_settings_payload: t.TargetLdap.SettingsPayload,
         ) -> None:
             """Test the profile's settings key adds configured classes."""
-            profile = tests.u.TargetLdap.entry_profile("users")
+            profile = u.TargetLdap.entry_profile("users")
             sink = TestsFlextTargetLdapSinks.build_sink(
                 "users",
                 ldap_settings_payload,
                 {profile.object_classes_setting: ["customUser", "top"]},
             )
             classes = sink.resolve_object_classes({})
-            tests.tm.that(classes, has="customUser")
+            tm.that(classes, has="customUser")
             for required in profile.required_object_classes:
-                tests.tm.that(classes, has=required)
+                tm.that(classes, has=required)
 
     class TestsUndeclaredStream:
         """Behavior contract for streams that use the default profile."""
@@ -265,14 +262,14 @@ class TestsFlextTargetLdapSinks:
             ldap_settings_payload: t.TargetLdap.SettingsPayload,
         ) -> None:
             """Test the default profile derives the DN from its identity."""
-            profile = tests.u.TargetLdap.entry_profile("generic")
+            profile = u.TargetLdap.entry_profile("generic")
             base_dn = c.Tests.SAMPLE_BASE_DN
             sink = TestsFlextTargetLdapSinks.build_sink(
                 "generic",
                 ldap_settings_payload,
                 {},
             )
-            tests.tm.ok(
+            tm.ok(
                 sink.build_dn({profile.identity_fields[0]: "testentry"}),
                 eq=f"{profile.rdn_attribute}=testentry,{base_dn}",
             )
@@ -282,16 +279,14 @@ class TestsFlextTargetLdapSinks:
             ldap_settings_payload: t.TargetLdap.SettingsPayload,
         ) -> None:
             """Test a record without identity has no DN."""
-            profile = tests.u.TargetLdap.entry_profile("generic")
+            profile = u.TargetLdap.entry_profile("generic")
             sink = TestsFlextTargetLdapSinks.build_sink(
                 "generic",
                 ldap_settings_payload,
                 {},
             )
             result = sink.build_dn({"description": "Test Entry"})
-            tests.tm.that(
-                tests.tm.fail(result), has=f"No {profile.identity_label} found"
-            )
+            tm.that(tm.fail(result), has=f"No {profile.identity_label} found")
 
         @staticmethod
         def test_build_attributes_writes_every_field(
@@ -303,19 +298,19 @@ class TestsFlextTargetLdapSinks:
                 ldap_settings_payload,
                 {},
             )
-            attributes = tests.tm.ok(
+            attributes = tm.ok(
                 sink.build_attributes({
                     "dn": f"cn=testentry,{c.Tests.SAMPLE_BASE_DN}",
                     "cn": "Test Entry",
                     "description": "A test entry",
                 }),
             )
-            tests.tm.that(attributes["cn"], eq=["Test Entry"])
-            tests.tm.that(attributes["description"], eq=["A test entry"])
-            tests.tm.that(attributes, lacks="dn")
+            tm.that(attributes["cn"], eq=["Test Entry"])
+            tm.that(attributes["description"], eq=["A test entry"])
+            tm.that(attributes, lacks="dn")
 
         @staticmethod
-        @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        @FlextInfraTestRunner.nodes.mark.parametrize(
             ("declared", "expected"),
             [
                 (["customClass", "top"], ["customClass", "top"]),
@@ -334,20 +329,20 @@ class TestsFlextTargetLdapSinks:
                 {},
             )
             classes = sink.resolve_object_classes({"object_classes": declared})
-            tests.tm.that(classes, eq=expected)
+            tm.that(classes, eq=expected)
 
         @staticmethod
         def test_object_classes_default(
             ldap_settings_payload: t.TargetLdap.SettingsPayload,
         ) -> None:
             """Test the default profile's classes apply when none are set."""
-            profile = tests.u.TargetLdap.entry_profile("generic")
+            profile = u.TargetLdap.entry_profile("generic")
             sink = TestsFlextTargetLdapSinks.build_sink(
                 "generic",
                 ldap_settings_payload,
                 {},
             )
-            tests.tm.that(
+            tm.that(
                 sink.resolve_object_classes({}),
                 eq=list(profile.default_object_classes),
             )
@@ -357,10 +352,10 @@ class TestsFlextTargetLdapSinks:
             ldap_settings_payload: t.TargetLdap.SettingsPayload,
         ) -> None:
             """Test the default profile's settings key sets the classes."""
-            profile = tests.u.TargetLdap.entry_profile("generic")
+            profile = u.TargetLdap.entry_profile("generic")
             sink = TestsFlextTargetLdapSinks.build_sink(
                 "generic",
                 ldap_settings_payload,
                 {profile.object_classes_setting: ["customGeneric", "top"]},
             )
-            tests.tm.that(sink.resolve_object_classes({}), eq=["customGeneric", "top"])
+            tm.that(sink.resolve_object_classes({}), eq=["customGeneric", "top"])
