@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from pathlib import Path
+import os
 
 import pytest
 from flext_tests import FlextTestsDocker
@@ -35,12 +35,15 @@ def ldap_runtime() -> m.Tests.ContainerConfig:
 
     """
     container_name = c.Tests.CONNECTIVITY_MARKER_CONTAINERS["ldap"]
-    docker = FlextTestsDocker.shared(
-        container_name,
-        repository_root=Path(__file__).resolve().parents[2],
-    )
+    docker = FlextTestsDocker.shared(container_name)
     target = tm.not_none(docker.target_config)
     info = tm.ok(docker.execute())
+    declared = tm.ok(
+        docker.fetch_container_environment(container_name, ("LDAP_ADMIN_PASSWORD",))
+    )
+    os.environ["TEST_LDAP_ADMIN_PASSWORD"] = declared[
+        "LDAP_ADMIN_PASSWORD"
+    ].get_secret_value()
     host_port = tm.ok(u.Tests.resolve_host_port(info, tm.not_none(target.port)))
     return target.model_copy(update={"port": host_port})
 
@@ -64,7 +67,7 @@ def ldap_runtime_settings_payload(
     # so surface it like host/port. Anonymous binds cannot write entries.
     payload[c.TargetLdap.KEY_BASE_DN] = c.Tests.DOCKER_BASE_DN
     payload[c.TargetLdap.KEY_BIND_DN] = c.Tests.DOCKER_ADMIN_DN
-    payload[c.TargetLdap.KEY_BIND_CREDENTIAL] = c.Tests.DOCKER_ADMIN_PASSWORD
+    payload[c.TargetLdap.KEY_BIND_CREDENTIAL] = os.environ["TEST_LDAP_ADMIN_PASSWORD"]
     return u.Cli.JSON_MAPPING_ADAPTER.validate_python(payload)
 
 
